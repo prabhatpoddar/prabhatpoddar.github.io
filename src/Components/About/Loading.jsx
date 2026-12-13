@@ -1,22 +1,22 @@
-import React from 'react'
-import loadingGif2 from "../../assets/loading.gif"
-import AOS from "aos";
-import "aos/dist/aos.css"
-import { useEffect } from "react";
+import React from "react";
+import { motion } from "motion/react";
+
 const LoadingPage = () => {
-  useEffect(()=>{
-    AOS.init({duration:1000});
-},[])
   return (
-    <div className='w-full min-h-screen mx-auto bg-black '>
-      <div className='max-w-screen-lg flex flex-col items-center justify-center m-auto pt-32 md:pt-[5%] '>
-        <img src={loadingGif2} className="w-8/12 md:w-6/12" alt=""  data-aos="zoom-in-up" />
-        <div className='m-auto mt-5' data-aos="zoom-in-down">
-        <h1 className="text-5xl text-white font-signature ml-2 capitalize">Prabhat Poddar</h1>
+    <div className="w-full min-h-screen flex flex-col items-center justify-center bg-slate-950 text-white">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4 }}
+        className="flex flex-col items-center gap-4"
+      >
+        <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-lg font-bold shadow-lg shadow-sky-500/25">
+          PP
         </div>
-      </div>
+        <h1 className="text-4xl font-signature capitalize">Prabhat Poddar</h1>
+      </motion.div>
     </div>
-  )
-}
+  );
+};
 
 export default LoadingPage;
