@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="55%" stop-color="#0B1222"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 120) rotate(35) scale(520 340)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1060 600) rotate(-25) scale(480 320)">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#glowA)"/>
+  <rect width="1280" height="720" fill="url(#glowB)"/>
+
+  <!-- macOS App Window -->
+  <rect x="88" y="64" width="1104" height="592" rx="22" fill="#0D1424" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5"/>
+  <!-- Title Bar -->
+  <path d="M88 86C88 73.85 97.85 64 110 64H1170C1182.15 64 1192 73.85 1192 86V116H88V86Z" fill="#111A2E"/>
+  <line x1="88" y1="116" x2="1192" y2="116" stroke="#1E293B" stroke-width="1.5"/>
+  <circle cx="122" cy="90" r="6.5" fill="#F43F5E"/>
+  <circle cx="144" cy="90" r="6.5" fill="#F59E0B"/>
+  <circle cx="166" cy="90" r="6.5" fill="#10B981"/>
+  <text x="198" y="95" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600">ServerCTL (OpsDeck) — prod-eu-west.ssh</text>
+  <rect x="932" y="76" width="236" height="28" rx="14" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.4"/>
+  <circle cx="950" cy="90" r="4" fill="#10B981"/>
+  <text x="964" y="94" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">ControlMaster · 14ms</text>
+
+  <!-- Sidebar -->
+  <rect x="88" y="116" width="232" height="540" fill="#0B111F"/>
+  <line x1="320" y1="116" x2="320" y2="656" stroke="#1E293B" stroke-width="1.5"/>
+
+  <rect x="108" y="140" width="192" height="38" rx="10" fill="url(#accentGrad)" fill-opacity="0.2" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <circle cx="130" cy="159" r="5" fill="#38BDF8"/>
+  <text x="146" y="164" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Dashboard</text>
+
+  <g fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">
+    <text x="146" y="206">Files &amp; Editor</text>
+    <text x="146" y="246">PM2 &amp; Docker</text>
+    <text x="146" y="286">MongoDB &amp; Valkey</text>
+    <text x="146" y="326">Nginx Sites</text>
+    <text x="146" y="366">SSH Tunnels</text>
+    <text x="146" y="406">Interactive Shell</text>
+    <text x="146" y="446">Security Audit</text>
+  </g>
+  <g fill="#475569">
+    <rect x="125" y="196" width="10" height="10" rx="2"/>
+    <rect x="125" y="236" width="10" height="10" rx="2"/>
+    <rect x="125" y="276" width="10" height="10" rx="2"/>
+    <rect x="125" y="316" width="10" height="10" rx="2"/>
+    <rect x="125" y="356" width="10" height="10" rx="2"/>
+    <rect x="125" y="396" width="10" height="10" rx="2"/>
+    <rect x="125" y="436" width="10" height="10" rx="2"/>
+  </g>
+
+  <!-- Homebrew badge in sidebar -->
+  <rect x="108" y="576" width="192" height="58" rx="12" fill="#111A2E" stroke="#1E293B"/>
+  <text x="122" y="598" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">SWIFTUI · AGENTLESS</text>
+  <text x="122" y="618" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">brew install serverctl</text>
+
+  <!-- Main Content Metrics Row -->
+  <rect x="348" y="140" width="260" height="128" rx="16" fill="#111A2E" stroke="#1E293B"/>
+  <text x="370" y="170" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">CPU LOAD</text>
+  <text x="370" y="212" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="700">18.4%</text>
+  <rect x="370" y="232" width="216" height="8" rx="4" fill="#1E293B"/>
+  <rect x="370" y="232" width="96" height="8" rx="4" fill="#38BDF8"/>
+
+  <rect x="626" y="140" width="260" height="128" rx="16" fill="#111A2E" stroke="#1E293B"/>
+  <text x="648" y="170" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">MEMORY</text>
+  <text x="648" y="212" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="700">6.2 / 16 GB</text>
+  <rect x="648" y="232" width="216" height="8" rx="4" fill="#1E293B"/>
+  <rect x="648" y="232" width="124" height="8" rx="4" fill="#818CF8"/>
+
+  <rect x="904" y="140" width="260" height="128" rx="16" fill="#111A2E" stroke="#1E293B"/>
+  <text x="926" y="170" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">DOCKER &amp; PM2</text>
+  <text x="926" y="212" fill="#10B981" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="700">12 Online</text>
+  <text x="926" y="242" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">0 restarts · uptime 42d</text>
+
+  <!-- Services Table -->
+  <rect x="348" y="288" width="816" height="180" rx="16" fill="#111A2E" stroke="#1E293B"/>
+  <text x="372" y="320" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Active Containers &amp; Services</text>
+  <line x1="348" y1="336" x2="1164" y2="336" stroke="#1E293B"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+    <circle cx="380" cy="366" r="4.5" fill="#10B981"/>
+    <text x="398" y="371" fill="#F1F5F9">api-gateway</text>
+    <text x="610" y="371" fill="#94A3B8">PM2 · Cluster (4x)</text>
+    <text x="870" y="371" fill="#38BDF8">MEM 412 MB</text>
+    <text x="1058" y="371" fill="#6EE7B7">healthy</text>
+
+    <circle cx="380" cy="404" r="4.5" fill="#10B981"/>
+    <text x="398" y="409" fill="#F1F5F9">mongo-primary</text>
+    <text x="610" y="409" fill="#94A3B8">Docker · 7.0-jammy</text>
+    <text x="870" y="409" fill="#38BDF8">PORT 27017</text>
+    <text x="1058" y="409" fill="#6EE7B7">running</text>
+
+    <circle cx="380" cy="442" r="4.5" fill="#10B981"/>
+    <text x="398" y="447" fill="#F1F5F9">valkey-cache</text>
+    <text x="610" y="447" fill="#94A3B8">Docker · valkey:8</text>
+    <text x="870" y="447" fill="#38BDF8">PORT 6379</text>
+    <text x="1058" y="447" fill="#6EE7B7">running</text>
+  </g>
+
+  <!-- Terminal Panel -->
+  <rect x="348" y="486" width="816" height="148" rx="16" fill="#070B14" stroke="#1E293B"/>
+  <text x="372" y="516" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">TERMINAL · /usr/bin/ssh</text>
+  <text x="372" y="548" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5">$ nginx -t &amp;&amp; sudo systemctl reload nginx</text>
+  <text x="372" y="576" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5">nginx: configuration file /etc/nginx/nginx.conf test is successful</text>
+  <text x="372" y="604" fill="#10B981" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5">✓ Tunnel localhost:27017 -&gt; remote:27017 active</text>
+</svg>
