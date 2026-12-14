@@ -1,19 +1,93 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Code2, Layers } from "lucide-react";
-import { FaReact } from "react-icons/fa";
+import { ArrowUpRight, Check, Code2, Copy, Layers, Terminal } from "lucide-react";
+import { FaJava, FaReact } from "react-icons/fa";
 import {
+  SiAndroid,
+  SiApple,
+  SiBitbucket,
   SiChakraui,
-  SiHtml5,
+  SiDocker,
   SiExpress,
-  SiMongodb,
-  SiRedux,
+  SiGit,
+  SiGithub,
+  SiGitlab,
+  SiGradle,
+  SiHomebrew,
+  SiHtml5,
   SiJavascript,
+  SiMongodb,
+  SiNginx,
   SiNodedotjs,
+  SiRedis,
+  SiRedux,
+  SiSwift,
 } from "react-icons/si";
 import { DiCss3 } from "react-icons/di";
 
 const PROJECTS = [
+  {
+    id: "serverctl-mac",
+    title: "ServerCTL (macServer) — Native macOS SSH Workstation",
+    category: "opensource",
+    categoryLabel: "Open Source · macOS",
+    image: "/serverctl-mac.svg",
+    alt: "ServerCTL macOS native SSH workstation",
+    description:
+      "Agentless native macOS server management app built with SwiftUI over /usr/bin/ssh ControlMaster sockets. Includes live CPU/RAM/disk telemetry, file browser, PM2 & Docker controls, MongoDB/Valkey/Redis browsers, Nginx editor, SSH tunnels, and interactive terminal.",
+    installCommand: "brew install --cask prabhatpoddar/tap/serverctl",
+    liveUrl: "https://serverctl-website.vercel.app/",
+    codeUrl: "https://github.com/prabhatpoddar/macServer",
+    stack: [
+      { name: "SwiftUI", Icon: SiSwift },
+      { name: "macOS", Icon: SiApple },
+      { name: "Docker", Icon: SiDocker },
+      { name: "MongoDB", Icon: SiMongodb },
+      { name: "Valkey / Redis", Icon: SiRedis },
+      { name: "Nginx", Icon: SiNginx },
+      { name: "Homebrew", Icon: SiHomebrew },
+    ],
+  },
+  {
+    id: "serverctl-android",
+    title: "ServerCTL for Android (serverAndroid) — Mobile SSH Console",
+    category: "opensource",
+    categoryLabel: "Open Source · Android",
+    image: "/serverctl-android.svg",
+    alt: "ServerCTL Android native SSH console",
+    description:
+      "Android companion app for ServerCTL (com.spacetotech.serverctl) combining a WebView UI with a native JSch SSH bridge (AndroidSSH) for mobile server telemetry, service management, remote files, and SSH terminal access without server agents.",
+    liveUrl: "https://serverctl-website.vercel.app/",
+    codeUrl: "https://github.com/prabhatpoddar/serverAndroid",
+    stack: [
+      { name: "Android", Icon: SiAndroid },
+      { name: "Java (JSch)", Icon: FaJava },
+      { name: "JavaScript", Icon: SiJavascript },
+      { name: "HTML5", Icon: SiHtml5 },
+      { name: "CSS3", Icon: DiCss3 },
+      { name: "Gradle", Icon: SiGradle },
+    ],
+  },
+  {
+    id: "gitswitch",
+    title: "GitSwitcher (gitSwitch) — macOS Menu Bar Git Switcher",
+    category: "opensource",
+    categoryLabel: "Open Source · macOS",
+    image: "/gitswitch.svg",
+    alt: "GitSwitcher native macOS menu bar Git profile switcher",
+    description:
+      "Lightweight native macOS menu bar app built with Swift 6 and SwiftUI for one-click verified switching across Git config, GitHub CLI (gh), GitLab (glab), Bitbucket, and macOS Keychain HTTPS credentials with browser OAuth sign-in.",
+    liveUrl: "https://gitswitch.vercel.app/",
+    codeUrl: "https://github.com/prabhatpoddar/gitSwitch",
+    stack: [
+      { name: "Swift 6", Icon: SiSwift },
+      { name: "macOS", Icon: SiApple },
+      { name: "Git", Icon: SiGit },
+      { name: "GitHub CLI", Icon: SiGithub },
+      { name: "GitLab CLI", Icon: SiGitlab },
+      { name: "Bitbucket", Icon: SiBitbucket },
+    ],
+  },
   {
     id: "shop24",
     title: "Shop24 — Myntra E-Commerce Platform",
@@ -90,12 +164,24 @@ const PROJECTS = [
 
 const PROJECT_FILTERS = [
   { id: "all", label: "All Projects" },
+  { id: "opensource", label: "My Open Source Projects" },
   { id: "fullstack", label: "Full-Stack" },
   { id: "frontend", label: "Frontend" },
 ];
 
 export const Projects = () => {
   const [filter, setFilter] = useState("all");
+  const [copiedId, setCopiedId] = useState(null);
+
+  const handleCopyCommand = async (id, command) => {
+    try {
+      await navigator.clipboard.writeText(command);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(null), 1800);
+    } catch {
+      // Clipboard API may be unavailable in non-HTTPS contexts
+    }
+  };
 
   const filtered =
     filter === "all"
@@ -118,12 +204,12 @@ export const Projects = () => {
             Selected <span className="gradient-text">Projects</span>
           </h2>
           <p className="mt-3 max-w-2xl text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            Live full-stack and frontend builds demonstrating architecture,
-            state management, responsive UI, and API integration.
+            Open-source macOS &amp; Android developer tools alongside live
+            full-stack and frontend builds.
           </p>
 
           {/* Filter Pills */}
-          <div className="mt-6 inline-flex rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-1 backdrop-blur-md">
+          <div className="mt-6 inline-flex flex-wrap justify-center gap-1 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-1 backdrop-blur-md">
             {PROJECT_FILTERS.map((f) => {
               const active = filter === f.id;
               return (
@@ -201,6 +287,38 @@ export const Projects = () => {
                         </span>
                       ))}
                     </div>
+
+                    {/* Optional Install Command */}
+                    {project.installCommand && (
+                      <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-950/75 px-3 py-2 text-[11px] sm:text-xs font-mono text-slate-700 dark:text-slate-300">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <Terminal className="h-3.5 w-3.5 shrink-0 text-sky-500" />
+                          <code className="truncate select-all">
+                            {project.installCommand}
+                          </code>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopyCommand(project.id, project.installCommand)
+                          }
+                          aria-label={`Copy install command for ${project.title}`}
+                          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900 px-2 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:border-sky-500/50 hover:text-sky-600 dark:hover:text-sky-400 transition-colors cursor-pointer"
+                        >
+                          {copiedId === project.id ? (
+                            <>
+                              <Check className="h-3 w-3 text-emerald-500" />
+                              Copied
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3 w-3" />
+                              Copy
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    )}
 
                     {/* Action Links */}
                     <div className="flex items-center gap-3 pt-2 border-t border-slate-200/70 dark:border-slate-800/70">

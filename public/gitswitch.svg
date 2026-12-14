@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bgG" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07090D"/>
+      <stop offset="55%" stop-color="#0B111A"/>
+      <stop offset="100%" stop-color="#0D1622"/>
+    </linearGradient>
+    <radialGradient id="glowGreen" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(640 280) scale(520 340)">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1020 560) scale(380 260)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="gridG" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgG)"/>
+  <rect width="1280" height="720" fill="url(#gridG)"/>
+  <rect width="1280" height="720" fill="url(#glowGreen)"/>
+  <rect width="1280" height="720" fill="url(#glowBlue)"/>
+
+  <!-- macOS Top Menu Bar -->
+  <rect x="88" y="44" width="1104" height="44" rx="12" fill="#0F172A" fill-opacity="0.92" stroke="#334155" stroke-opacity="0.65"/>
+  <text x="116" y="71" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Finder   File   Edit   View</text>
+  <rect x="850" y="53" width="210" height="26" rx="8" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-opacity="0.5"/>
+  <circle cx="868" cy="66" r="4" fill="#10B981"/>
+  <text x="880" y="70" fill="#A7F3D0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">GitSwitcher: Personal</text>
+  <text x="1084" y="71" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">11:27 AM</text>
+
+  <!-- Left Summary Panel -->
+  <rect x="88" y="128" width="470" height="528" rx="22" fill="#0D1420" fill-opacity="0.92" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="120" y="164" width="152" height="28" rx="14" fill="#10B981" fill-opacity="0.15" stroke="#10B981" stroke-opacity="0.4"/>
+  <text x="136" y="183" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">SWIFT 6 · MENU BAR</text>
+  <text x="120" y="236" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700">GitSwitcher</text>
+  <text x="120" y="268" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="15">One-click verified Git &amp; CLI identity switching</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+    <rect x="120" y="308" width="406" height="58" rx="14" fill="#111C2D" stroke="#1E293B"/>
+    <text x="142" y="332" fill="#38BDF8">1. git config --global</text>
+    <text x="142" y="352" fill="#94A3B8">Updates user.name &amp; user.email cleanly</text>
+
+    <rect x="120" y="380" width="406" height="58" rx="14" fill="#111C2D" stroke="#1E293B"/>
+    <text x="142" y="404" fill="#10B981">2. gh / glab / Bitbucket CLI</text>
+    <text x="142" y="424" fill="#94A3B8">Switches active account + HTTPS credential</text>
+
+    <rect x="120" y="452" width="406" height="58" rx="14" fill="#111C2D" stroke="#1E293B"/>
+    <text x="142" y="476" fill="#818CF8">3. macOS Keychain &amp; OAuth</text>
+    <text x="142" y="496" fill="#94A3B8">Browser OAuth login · Keychain encrypted</text>
+
+    <rect x="120" y="524" width="406" height="96" rx="14" fill="#070B12" stroke="#1E293B"/>
+    <text x="142" y="552" fill="#64748B">VERIFICATION CHECK</text>
+    <text x="142" y="578" fill="#6EE7B7">✓ git credential fill -&gt; prabhatpoddar</text>
+    <text x="142" y="600" fill="#CBD5E1">✓ gh auth status -&gt; active &amp; verified</text>
+  </g>
+
+  <!-- Right MenuBarExtra Popover -->
+  <rect x="608" y="106" width="584" height="550" rx="22" fill="#0E1523" stroke="#334155" stroke-opacity="0.8" stroke-width="1.5"/>
+  <text x="640" y="150" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">Git Profiles</text>
+  <rect x="1028" y="128" width="132" height="28" rx="14" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.45"/>
+  <circle cx="1044" cy="142" r="4" fill="#10B981"/>
+  <text x="1056" y="146" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Verified</text>
+  <line x1="608" y1="172" x2="1192" y2="172" stroke="#1E293B"/>
+
+  <!-- Profile 1 (Active) -->
+  <rect x="636" y="196" width="528" height="112" rx="16" fill="#10B981" fill-opacity="0.1" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="674" cy="238" r="18" fill="#10B981" fill-opacity="0.22"/>
+  <text x="668" y="244" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">GH</text>
+  <text x="710" y="236" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700">Personal · GitHub</text>
+  <text x="710" y="260" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">prabhatpoddar &lt;pk041222@gmail.com&gt;</text>
+  <text x="710" y="286" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">● Active via gh auth switch + Keychain</text>
+  <rect x="1056" y="220" width="84" height="28" rx="10" fill="#10B981"/>
+  <text x="1074" y="239" fill="#052E16" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700">Active</text>
+
+  <!-- Profile 2 -->
+  <rect x="636" y="324" width="528" height="104" rx="16" fill="#111B2B" stroke="#1E293B"/>
+  <circle cx="674" cy="376" r="18" fill="#F97316" fill-opacity="0.18"/>
+  <text x="668" y="382" fill="#FDBA74" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">GL</text>
+  <text x="710" y="366" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Company · GitLab</text>
+  <text x="710" y="390" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">prabhat.work@company.com · glab CLI</text>
+  <rect x="1056" y="360" width="84" height="30" rx="10" fill="#1E293B" stroke="#334155"/>
+  <text x="1076" y="380" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">Switch</text>
+
+  <!-- Profile 3 -->
+  <rect x="636" y="444" width="528" height="104" rx="16" fill="#111B2B" stroke="#1E293B"/>
+  <circle cx="674" cy="496" r="18" fill="#38BDF8" fill-opacity="0.18"/>
+  <text x="668" y="502" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">BB</text>
+  <text x="710" y="486" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Enterprise · Bitbucket</text>
+  <text x="710" y="510" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">bitbucket.org · osxkeychain API token</text>
+  <rect x="1056" y="480" width="84" height="30" rx="10" fill="#1E293B" stroke="#334155"/>
+  <text x="1076" y="500" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">Switch</text>
+
+  <!-- Footer Diagnostic Bar -->
+  <rect x="636" y="568" width="528" height="62" rx="14" fill="#090E17" stroke="#1E293B"/>
+  <text x="658" y="596" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Security: Foundation.Process · Keychain-only tokens</text>
+  <text x="658" y="616" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">LSUIElement · Zero Dock Icon · macOS 14+</text>
+</svg>
